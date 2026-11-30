@@ -61,7 +61,7 @@
 
     <main class="main-content">
         <div class="section-banner operator">
-            <div>⚙️ <strong>Sección 3: Operador</strong> &mdash; Referencia completa de las 24 configuraciones de <code>ConfigurationCatalog</code>, respaldos automáticos y estructura real de todos los archivos YAML.</div>
+            <div>⚙️ <strong>Sección 3: Operador</strong> &mdash; Referencia completa de las 98 especificaciones de <code>ConfigurationCatalog</code> (13 base + 85 GUIs), respaldos automáticos y estructura real de todos los archivos YAML.</div>
             <div><span class="badge badge-operator">Operador</span></div>
         </div>
 
@@ -69,7 +69,7 @@
         <p>Todos los archivos de configuración se alojan en <code>plugins/DynamicClaims/</code>. Las claves del sistema utilizan minúsculas separadas por guiones (<code>kebab-case</code>, por ejemplo <code>morale.morale-recovery-per-chunk</code>), mientras que los IDs personalizados que defina tu servidor (como <code>industria_mineria_profunda</code>, <code>tanque</code> o <code>vip_plus</code>) conservan su identificador exacto.</p>
 
         <h2>1. Validación Estricta y Respaldos Automáticos</h2>
-        <p>Al iniciar el servidor o ejecutar <code>/dc admin recargar</code>, el catálogo de configuración verifica los <strong>24 archivos YAML editables</strong>:</p>
+        <p>Al iniciar el servidor o ejecutar <code>/dc admin recargar</code>, el catálogo de configuración verifica los <strong>98 archivos YAML</strong> registrados en <code>ConfigurationCatalog</code> (13 configuraciones base + 85 plantillas <code>gui/*.yml</code>):</p>
         <ul>
             <li><strong>Protección ante Errores de Sintaxis:</strong> Si un archivo YAML contiene tabuladores inválidos o un tipo incompatible, la recarga aborta el lote afectado y mantiene la configuración anterior en memoria sin sobrescribir ni perder tus cambios.</li>
             <li><strong>Respaldo Automático antes de Migrar:</strong> Si el plugin detecta claves históricas con guion bajo (<code>_</code>), crea primero una copia íntegra en <code>plugins/DynamicClaims/backups/configurations/FECHA-ID/</code> y luego escribe el archivo actualizado mediante <code>CoalescedAsyncFileWriter</code>.</li>
@@ -95,6 +95,10 @@
                 <tr>
                     <td><code>claims.yml</code></td>
                     <td>Archivo legado mantenido vacío por compatibilidad; los territorios, colores nacionales (<code>nation_colors.yml</code>) y demás registros se persisten en SQLite/MySQL y archivos estructurados.</td>
+                </tr>
+                <tr>
+                    <td><code>claims/global-flags.yml</code></td>
+                    <td>Estado persistente de los <strong>21 Flags Globales</strong> del servidor (explosiones/TNT, fuego, protección de mobs y cultivos, PvP global, anti-glitch y vehículos) gestionados exclusivamente por <code>OP</code> desde <code>/dc admin flags</code>.</td>
                 </tr>
                 <tr>
                     <td><code>web-map.yml</code></td>
@@ -129,8 +133,8 @@
                     <td>Herramienta de selección de estructuras (<code>STICK</code>), margen de solapamiento (<code>overlap-padding: 2</code>), ciclos de sync (<code>60s</code> admin / <code>1s</code> proceso), tropas defensivas de Fuerte (<code>military.enabled: true</code>) y catálogo de edificios, recetas y recursos.</td>
                 </tr>
                 <tr>
-                    <td><code>gui/*.yml</code> (84 archivos)</td>
-                    <td>Diseño completo de los <strong>84 inventarios interactivos</strong>: menús raíz/nación (<code>main-menu</code>, <code>nation-info</code>, <code>population-*</code>, <code>military-ranks</code>, <code>laws-menu</code>), diplomacia/guerra (<code>diplomacy-*</code>, <code>silo-coordinate-menu</code>), industria/aeropuertos (<code>industry-*</code>, <code>airport-*</code>), economía/subastas (<code>economy-*</code>, <code>bank-*</code>, <code>auction-*</code>, <code>shop-menu</code>), ciencia/política/sanidad/guía (<code>technology-*</code>, <code>elections-*</code>, <code>government-*</code>, <code>pandemic-*</code>, <code>guidebook-*</code>) y editores de Staff (<code>admin-*</code>).</td>
+                    <td><code>gui/*.yml</code> (85 archivos)</td>
+                    <td>Diseño completo de los <strong>85 inventarios interactivos</strong>: menús raíz/nación (<code>main-menu</code>, <code>nation-info</code>, <code>population-*</code>, <code>military-ranks</code>, <code>laws-menu</code>), diplomacia/guerra (<code>diplomacy-*</code>, <code>silo-coordinate-menu</code>), industria/aeropuertos (<code>industry-*</code>, <code>airport-*</code>), economía/subastas (<code>economy-*</code>, <code>bank-*</code>, <code>auction-*</code>, <code>shop-menu</code>), ciencia/política/sanidad/guía (<code>technology-*</code>, <code>elections-*</code>, <code>government-*</code>, <code>pandemic-*</code>, <code>guidebook-*</code>) y editores de Staff/OP (<code>admin-*</code>, incluyendo <code>admin-global-flags</code>).</td>
                 </tr>
             </tbody>
         </table>
@@ -178,10 +182,18 @@ time:
   disable-daylight-cycle-on-sync: true
   sync-worlds: []                 # Vacío = todos los mundos NORMAL; o ["world", "earth"]</code></pre>
 
-        <h3>C. Conquista Territorial, Escalado por Dispersión y Balanceo por Soldados</h3>
+        <h3>C. Conquista Territorial, Nodos Temporales, Escalado por Dispersión y Balanceo</h3>
         <pre><code>conquest:
-  mode: points                    # "points" (puntos de control) o "chunk" (frente continuo)
-  perimeter-first: true           # En modo chunk, obliga a atacar desde el borde exterior
+  mode: nodes                     # "nodes" (nodos temporales), "points" o "chunk"
+  nodes:
+    chunks-per-node: 12           # Chunks aproximados por cada nodo temporal
+    min-nodes: 3                  # Mínimo de nodos en regiones medianas/grandes
+    max-nodes: 15                 # Máximo de nodos por región
+    victory-percent: 100          # % de nodos conquistados necesarios para ganar
+    center-chunk-only: true       # Reconquistar un nodo exige su chunk central
+    chunk-capture-seconds: 25     # Segundos para capturar chunk de avance al centro
+    center-capture-seconds: 60    # Segundos para capturar el chunk central del nodo
+  perimeter-first: true           # Obliga a atacar desde el borde hacia el centro
   capture-seconds: 90             # Segundos base para capturar un chunk o punto
   victory-percent: 50             # % de chunks para ganar la región en modo chunk
   points-count: 3                 # Puntos estratégicos generados en modo points
@@ -239,6 +251,8 @@ war:
     enabled: true                 # Concede prórroga si hay un asedio en curso al expirar el reloj
   building:
     only-main-chunks: true        # Solo permite romper/colocar en chunks principales bajo asedio
+  pvp:
+    only-in-warzone: false        # true = militares en guerra solo combaten en región en disputa
   truce-days: 90                  # Días RP de tregua tras finalizar una guerra
   preparation-hours: 0
   max-active-wars: -1
@@ -306,6 +320,16 @@ performance:
 
 tactical-map:
   render-terrain: false
+  normal-mode-nation-colors: true
+  compass-enabled: true
+  markers:
+    enabled: true
+    max-cursors: 24
+    war-objectives: true
+    offscreen-war-pointer: true
+    allies: true
+    capitals-and-homes: true
+    atlas-custom: true
   shared-map-id: -1
   map-ids: []
   scales:

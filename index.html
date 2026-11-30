@@ -61,7 +61,7 @@
 
     <main class="main-content">
         <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;"><img src="icono.png" alt="DynamicClaims" style="width: 52px; height: 52px; object-fit: contain; border-radius: 10px; filter: drop-shadow(0 4px 12px rgba(59, 130, 246, 0.4));"><h1 style="margin-bottom: 0;">DynamicClaims: Documentación Oficial</h1></div>
-        <p><strong>DynamicClaims</strong> es una plataforma geopolítica integral para servidores Paper (compilada para Paper 1.21.4 con Java 21). Unifica territorios, naciones, elecciones, guerra civil, guerras tácticas, misiles, economía con Patrón Oro, industria autónoma, pandemias y un Atlas Web propio dentro de un solo comando raíz: <code>/dc</code>.</p>
+        <p><strong>DynamicClaims</strong> es una plataforma geopolítica integral para servidores Paper (compilada para Paper 1.21.8 con Java 21). Unifica territorios, naciones, elecciones, guerra civil, guerras por nodos, misiles, economía con Patrón Oro, industria autónoma, pandemias y un Atlas Web propio dentro de un solo comando raíz: <code>/dc</code>.</p>
 
         <div class="note-box tip">
             <p><strong>¿Cómo está organizada esta Wiki?</strong> Para evitar confusiones entre lo que puede hacer un jugador normal y lo que requiere permisos administrativos o acceso a los archivos del servidor, toda la documentación se divide en <strong>3 secciones independientes</strong>: <strong>1. Usuario / Jugador Común</strong>, <strong>2. Staff</strong> y <strong>3. Operador</strong>.</p>
@@ -105,7 +105,7 @@
                 <tr>
                     <td><span class="badge badge-operator">Operador / Dev</span></td>
                     <td>Acceso a consola, archivos <code>plugins/DynamicClaims/</code> y código</td>
-                    <td>Activar/desactivar los 35 módulos (<code>/dc admin modulos</code>), configurar YAML y base de datos SQLite/MySQL, desplegar el servidor HTTP del Atlas Web (<code>web-map.yml</code>), vincular Dynmap/Squaremap y Discord Bot/Webhook, importar mapas GeoJSON/ZNodes, ejecutar auditorías/rollbacks y programar con PlaceholderAPI, GraalJS o UltraAPI v2.</td>
+                    <td>Activar/desactivar los 35 módulos (<code>/dc admin modulos</code>), gestionar los 21 flags globales solo OP (<code>/dc admin flags</code>), configurar YAML y base de datos SQLite/MySQL, desplegar el servidor HTTP del Atlas Web (<code>web-map.yml</code>), vincular Dynmap/Squaremap y Discord Bot/Webhook, importar mapas GeoJSON/ZNodes, ejecutar auditorías/rollbacks y programar con PlaceholderAPI, GraalJS o UltraAPI v2.</td>
                 </tr>
             </tbody>
         </table>
@@ -130,7 +130,7 @@
             </div>
             <div class="card">
                 <h3>⚔️ Guerras, Asedios y Misiles</h3>
-                <p>Declaración de guerra, modos de conquista, balanceo por soldados, estados títeres, Zonas de Guerra, misiles, armas nucleares, radiación e infamia.</p>
+                <p>Declaración de guerra, conquistas por nodos temporales, puntos o chunks, balanceo por soldados, estados títeres, Zonas de Guerra, misiles, armas nucleares, radiación e infamia.</p>
                 <a href="wars.html">Ver módulo bélico &rarr;</a>
             </div>
             <div class="card">
@@ -205,7 +205,7 @@
             </div>
             <div class="card">
                 <h3>📄 Configuración Técnica (YAML)</h3>
-                <p>Catálogo de las 13 configuraciones base (<code>ConfigurationCatalog</code>), <code>recursos_drops.yml</code>, las 84 plantillas <code>gui/*.yml</code>, respaldos automáticos y referencia de <code>config.yml</code>.</p>
+                <p>Catálogo de las 13 configuraciones base (<code>ConfigurationCatalog</code>), <code>recursos_drops.yml</code>, <code>claims/global-flags.yml</code>, las 85 plantillas <code>gui/*.yml</code>, respaldos automáticos y referencia de <code>config.yml</code>.</p>
                 <a href="configuration.html">Ver configuración YAML &rarr;</a>
             </div>
             <div class="card">
@@ -235,7 +235,7 @@
             </div>
             <div class="card">
                 <h3>💻 Java API y UltraAPI v2</h3>
-                <p>Integración Maven, fachada <code>DynamicClaimsAPI</code>, eventos Spigot y el servicio <code>UltraAPI v2</code> (289 firmas, UUIDs territoriales, leyes custom y capas web).</p>
+                <p>Integración Maven, fachada <code>DynamicClaimsAPI</code>, eventos Spigot y el servicio <code>UltraAPI v2</code> (316 firmas, UUIDs territoriales, leyes custom y capas web).</p>
                 <a href="developer.html">Ver Portal de Desarrolladores &rarr;</a>
             </div>
         </div>

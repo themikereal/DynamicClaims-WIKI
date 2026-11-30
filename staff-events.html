@@ -81,20 +81,24 @@
             </thead>
             <tbody>
                 <tr>
+                    <td><code>/dc admin guerra listar</code><br><code>/dc admin guerra info [ID_GUERRA]</code></td>
+                    <td>Lista todas las guerras activas simultáneas con su ID, bandos y progreso; o muestra el diagnóstico detallado (incluyendo avance de nodos) de la guerra indicada.</td>
+                </tr>
+                <tr>
                     <td><code>/dc admin guerra iniciar &lt;ATACANTE&gt; &lt;DEFENSORA&gt; [REGION_OBJETIVO]</code></td>
                     <td>Inicia inmediatamente una guerra entre dos naciones.</td>
                 </tr>
                 <tr>
-                    <td><code>/dc admin guerra terminar [true|false]</code></td>
-                    <td>Finaliza la guerra en curso declarando ganador al atacante (<code>true</code>) o al defensor (<code>false</code>).</td>
+                    <td><code>/dc admin guerra terminar [ID_GUERRA] [true|false]</code></td>
+                    <td>Finaliza la guerra indicada (o la única activa) declarando ganador al atacante (<code>true</code>) o al defensor (<code>false</code>).</td>
                 </tr>
                 <tr>
-                    <td><code>/dc admin guerra cancelar</code></td>
+                    <td><code>/dc admin guerra cancelar [ID_GUERRA]</code></td>
                     <td>Aborta la guerra activa o programada sin aplicar cambios territoriales ni sanciones.</td>
                 </tr>
                 <tr>
-                    <td><code>/dc admin guerra chunks &lt;CANTIDAD&gt;</code><br><code>/dc admin guerra info</code></td>
-                    <td>Ajusta la cantidad de chunks en la contienda o muestra el diagnóstico completo de la guerra actual.</td>
+                    <td><code>/dc admin guerra chunks &lt;ID_GUERRA&gt; &lt;CANTIDAD&gt;</code></td>
+                    <td>Ajusta la cantidad de chunks en la contienda de una guerra específica.</td>
                 </tr>
                 <tr>
                     <td><code>/dc admin guerra tregua &lt;establecer|eliminar|listar&gt; [nacion1] [nacion2] [dias]</code></td>
@@ -200,6 +204,29 @@
                 <tr>
                     <td><code>/dc admin region bandera &lt;NACION|REGION&gt; &lt;LEY&gt; &lt;true|false&gt;</code></td>
                     <td>Cambia directamente el valor booleano de cualquiera de las 7 leyes nacionales o reglas externas registradas.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Flags Globales del Plugin (Solo OP)</h3>
+        <div class="note-box warning">
+            <p><strong>Acceso Estricto de Operador (<code>OP</code>):</strong> A diferencia de las leyes nacionales, el panel de <strong>Flags Globales</strong> solo puede abrirse y modificarse por jugadores con estatus <code>OP</code> real (o desde consola), incluso si alguien posee permisos administrativos delegados. Se persiste en <code>claims/global-flags.yml</code> y aplica cambios de inmediato.</p>
+        </div>
+        <table class="wiki-table">
+            <thead>
+                <tr>
+                    <th>Comando / Interfaz</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>/dc admin flags</code><br><code>/dc admin flags menu</code></td>
+                    <td>Abre la interfaz gráfica de 54 slots organizada en <strong>5 categorías</strong> (<em>Explosiones y Fuego</em>, <em>Mobs y Entidades</em>, <em>Combate y PvP</em>, <em>Territorio y Protección</em> y <em>Vehículos</em>) con <strong>21 flags globales</strong> (TNT en claims, explosiones de bloques, mob grief, fuego, proteger mobs pasivos/hostiles, marcos/cuadros/soportes, cultivos, PvP global, PvP forzado en claims, combat-tag, perlas/chorus, cubos, pistones y fluidos entre fronteras, romper follaje, interacción en claims, montar/colocar/desmontar vehículos y el interruptor de <code>vehiculos.yml</code>). Clic izquierdo alterna, clic derecho restaura defecto y <code>Shift + Clic</code> en el bloque rojo restaura todos.</td>
+                </tr>
+                <tr>
+                    <td><code>/dc admin flags listar</code><br><code>/dc admin flags establecer &lt;FLAG&gt; &lt;si|no&gt;</code><br><code>/dc admin flags alternar &lt;FLAG&gt;</code><br><code>/dc admin flags restaurar [FLAG]</code></td>
+                    <td>Consulta todos los flags globales, fija o alterna un flag concreto por su ID (ej. <code>tnt-explosions-in-claims</code>, <code>protect-passive-mobs</code>) o restaura uno o todos a sus valores por defecto.</td>
                 </tr>
             </tbody>
         </table>
